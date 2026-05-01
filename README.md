@@ -1,3 +1,4 @@
+# Sword Boids is 
   ~~a new game in development about a sword travelling around legendary battle fields battling fallen warriors and their armies.~~
   ~~said armies consist of the fallen generals possessed sword and their subordinates in a flock (boid) of swords thus SwordBoids~~
 
