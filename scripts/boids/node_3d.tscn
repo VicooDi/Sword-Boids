@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://2i51rc1y7fsv"]
+
+[ext_resource type="Script" uid="uid://rpki3mds07fj" path="res://scripts/boids/pivot.gd" id="1_7wmvj"]
+[ext_resource type="Script" uid="uid://cue11l7bjcu1x" path="res://scripts/boids/boids_manager.gd" id="1_dqux0"]
+[ext_resource type="Script" uid="uid://btur7hyorhynf" path="res://scripts/boids/boid_area.gd" id="5_uuwrn"]
+[ext_resource type="Texture2D" uid="uid://dpa5rpfs37p2f" path="res://templategrid_albedo.png" id="8_tf1je"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_7wmvj"]
+radius = 3.5
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_tf1je"]
+radius = 9.5
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_43nbu"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_f2jy8"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4tabp"]
+albedo_color = Color(0.89, 0.89, 0.89, 1)
+albedo_texture = ExtResource("8_tf1je")
+uv1_scale = Vector3(3, 3, 3)
+
+[sub_resource type="Environment" id="Environment_dqux0"]
+
+[node name="Node3D" type="Node3D" unique_id=2135542282]
+
+[node name="pivot" type="Node3D" parent="." unique_id=263177168]
+script = ExtResource("1_7wmvj")
+
+[node name="Camera3D" type="Camera3D" parent="pivot" unique_id=2133684148]
+transform = Transform3D(0.707107, -0.353553, 0.612373, 0, 0.866026, 0.5, -0.707107, -0.353553, 0.612373, 64, 52, 64)
+current = true
+size = 160.0
+
+[node name="boid" type="Node3D" parent="." unique_id=2019906228]
+script = ExtResource("1_dqux0")
+shape_close = SubResource("SphereShape3D_7wmvj")
+shape_far = SubResource("SphereShape3D_tf1je")
+seperation_multiplier = 0.01
+cohesion_multiplier = 0.01
+speed = 15.0
+wind_force = 0.0
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=729236681]
+transform = Transform3D(-0.734915, -0.220787, -0.641213, 0, -0.945519, 0.325568, -0.67816, 0.239265, 0.694875, -31.9161, 0, -5.49094)
+shadow_enabled = true
+shadow_bias = 0.6
+shadow_transmittance_bias = 0.0
+
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." unique_id=76897091]
+transform = Transform3D(-0.850811, 0.512004, -0.118205, 0, -0.224951, -0.97437, -0.525472, -0.829005, 0.191391, -27.6203, 0, -10.3403)
+light_color = Color(0.85, 1, 0.92, 1)
+light_energy = 0.2
+shadow_enabled = true
+shadow_bias = 0.6
+shadow_transmittance_bias = 0.0
+
+[node name="Area3D" type="Area3D" parent="." unique_id=281178678]
+transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, 0, 0, 0)
+script = ExtResource("5_uuwrn")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1162031916]
+shape = SubResource("BoxShape3D_43nbu")
+
+[node name="CSGMesh3D" type="CSGMesh3D" parent="Area3D" unique_id=454015018]
+flip_faces = true
+mesh = SubResource("BoxMesh_f2jy8")
+material = SubResource("StandardMaterial3D_4tabp")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1674244135]
+environment = SubResource("Environment_dqux0")
